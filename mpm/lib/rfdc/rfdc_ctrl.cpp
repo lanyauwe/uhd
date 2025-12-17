@@ -23,8 +23,8 @@ rfdc_ctrl::rfdc_ctrl()
     rfdc_inst_ptr->io     = nullptr;
 
     // Populates default values to the struct
-    XRFdc_MultiConverter_Init(&rfdc_dac_sync_config, nullptr, nullptr);
-    XRFdc_MultiConverter_Init(&rfdc_adc_sync_config, nullptr, nullptr);
+    XRFdc_MultiConverter_Init(&rfdc_dac_sync_config, nullptr, nullptr, 0);
+    XRFdc_MultiConverter_Init(&rfdc_adc_sync_config, nullptr, nullptr, 0);
 }
 
 rfdc_ctrl::~rfdc_ctrl()
@@ -59,6 +59,11 @@ void rfdc_ctrl::init(uint16_t rfdc_device_id)
     if (config_ptr == NULL) {
         throw mpm::runtime_error("Rfdc config lookup failed.\n");
     }
+
+    /* add for v11_1 */
+    struct metal_device* deviceptr;
+    if( XRFdc_RegisterMetal(rfdc_inst_ptr, rfdc_device_id, &deviceptr) != XRFDC_SUCCESS)
+    throw mpm::runtime_error("Rfdc register init failed.\n");
 
     /* Initializes the controller with loaded config information */
     if (XRFdc_CfgInitialize(rfdc_inst_ptr, config_ptr) != XRFDC_SUCCESS) {

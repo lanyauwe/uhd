@@ -6,6 +6,8 @@
 set(RFDC_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/rfdc_ctrl.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/rfdc_throw.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/xrfdc_ap.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/xrfdc_dp.c
     ${CMAKE_CURRENT_SOURCE_DIR}/xrfdc_clock.c
     ${CMAKE_CURRENT_SOURCE_DIR}/xrfdc_g.c
     ${CMAKE_CURRENT_SOURCE_DIR}/xrfdc_intr.c

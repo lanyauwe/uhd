@@ -7,7 +7,6 @@
 #pragma once
 
 #include "xrfdc.h"
-#include "xrfdc_mts.h"
 #include <boost/noncopyable.hpp>
 #include <string>
 #include <vector>
