@@ -217,16 +217,16 @@ MCR_LMK_VCO = {
     2048000000.0: 3200000000.0
  }
 
-MMCM_LOCKGROUP_LOOKUP = ( \
-    # This table is composed of:
-    # LockRefDly_LockFBDly_LockCnt_LockSatHigh_UnlockCnt
-    """
+"""
     LockRefDly (5 bits):参考时钟延迟(Reference Delay)
     LockFBDly (5 bits):反馈时钟延迟(Feedback Delay)
     LockCnt (10 bits):锁定计数器阈值(连续多少个周期稳定才认为锁定)
     LockSatHigh (10 bits):饱和高阈值(用于检测高频饱和)
     UnlockCnt (10 bits):解锁计数器阈值(连续多少个周期不稳定才认为解锁)
-    """
+"""
+MMCM_LOCKGROUP_LOOKUP = ( \
+    # This table is composed of:
+    # LockRefDly_LockFBDly_LockCnt_LockSatHigh_UnlockCnt
     0b00110_00110_1111101000_1111101001_0000000001,      # M=1 (not allowed)
     0b00110_00110_1111101000_1111101001_0000000001,      # M=2
     0b01000_01000_1111101000_1111101001_0000000001,      # M=3
