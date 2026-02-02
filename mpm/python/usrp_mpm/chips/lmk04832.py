@@ -13,11 +13,13 @@ from usrp_mpm.mpmlog import get_logger
 class LMK04832:
     """
     Generic driver class for LMK04832 access.
+    用 Python 通过 SPI/I²C 寄存器接口 去配置和监控 TI 的 LMK04832 时钟芯片
     """
     LMK_CHIP_ID = 6
     LMK_PROD_ID = 0xD163
 
-    VCXO_FREQUENCIES = [122.88e6, 100.00e6]
+    VCXO_FREQUENCIES = [122.88e6, 100.00e6] #VCXO = Voltage Controlled Crystal Oscillator 板子上真实焊接的「参考晶振」
+
     LMK_VCO0_RANGE_MIN = 2440e6
     LMK_VCO0_RANGE_MAX = 2580e6
     LMK_VCO1_RANGE_MIN = 2945e6

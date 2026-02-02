@@ -27,11 +27,20 @@ class X4xxRfdcCtrl:
     X4xx devices.
     """
 
+    """ 这里注释掉的是官方的配置
     RFSOC_FIN_MIN = 102.40625e6
     RFSOC_FIN_MAX = 6554e6
     CONV_RATE_MIN = 1000e6
     CONV_RATE_MAX = 4096e6
-    RFDC_RESAMPLER = (8, 4, 2)
+    RFDC_RESAMPLER = (8, 4, 2) 
+    """
+
+    """下面的是改过的  2x, 3x, 4x, 5x, 6x, 8x, 10x, 12x, 16x, 20x, 24x, 40x"""
+    RFSOC_FIN_MIN = 102.40625e6
+    RFSOC_FIN_MAX = 9850e6
+    CONV_RATE_MIN = 1000e6
+    CONV_RATE_MAX = 5000e6
+    RFDC_RESAMPLER = (40,24,20,16,12,10,8, 6,5,4, 3,2)
 
     MMCM_INPUT_MIN = 10e6
     # The MMCM_INPUT_MAX is 933 MHz according to the spec, but we limit it to 64 MHz

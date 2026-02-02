@@ -8,7 +8,7 @@ X4xx Clock parameter lookup tables
 These lookup tables are pre-calculated and fixed for the hardware X440 uses.
 """
 # The shape of this lookup table is
-# Converter_Rate: (PLL_Fin1, PLL_Fin2, ...)
+# Converter_Rate: (PLL_Fin1, PLL_Fin2, ...) (102406250Hz ~ 615000000Hz）
 RFDC_PLL_CONFIGS = {
     # pylint: disable=line-too-long
     1000000000.0: (500000000.0, 200000000.0, 125000000.0, 250000000.0),
@@ -220,6 +220,13 @@ MCR_LMK_VCO = {
 MMCM_LOCKGROUP_LOOKUP = ( \
     # This table is composed of:
     # LockRefDly_LockFBDly_LockCnt_LockSatHigh_UnlockCnt
+    """
+    LockRefDly (5 bits):参考时钟延迟(Reference Delay)
+    LockFBDly (5 bits):反馈时钟延迟(Feedback Delay)
+    LockCnt (10 bits):锁定计数器阈值(连续多少个周期稳定才认为锁定)
+    LockSatHigh (10 bits):饱和高阈值(用于检测高频饱和)
+    UnlockCnt (10 bits):解锁计数器阈值(连续多少个周期不稳定才认为解锁)
+    """
     0b00110_00110_1111101000_1111101001_0000000001,      # M=1 (not allowed)
     0b00110_00110_1111101000_1111101001_0000000001,      # M=2
     0b01000_01000_1111101000_1111101001_0000000001,      # M=3
