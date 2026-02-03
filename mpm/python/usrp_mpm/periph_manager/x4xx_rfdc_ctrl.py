@@ -277,8 +277,17 @@ class X4xxRfdcCtrl:
             0: lib.rfdc.interp_decim_options.INTERP_DECIM_OFF,
             1: lib.rfdc.interp_decim_options.INTERP_DECIM_1X,
             2: lib.rfdc.interp_decim_options.INTERP_DECIM_2X,
+            3: lib.rfdc.interp_decim_options.INTERP_DECIM_3X,
             4: lib.rfdc.interp_decim_options.INTERP_DECIM_4X,
-            8: lib.rfdc.interp_decim_options.INTERP_DECIM_8X
+            5: lib.rfdc.interp_decim_options.INTERP_DECIM_5X,
+            6: lib.rfdc.interp_decim_options.INTERP_DECIM_6X,
+            8: lib.rfdc.interp_decim_options.INTERP_DECIM_8X,
+            10: lib.rfdc.interp_decim_options.INTERP_DECIM_10X,
+            12: lib.rfdc.interp_decim_options.INTERP_DECIM_12X,
+            16: lib.rfdc.interp_decim_options.INTERP_DECIM_16X,
+            20: lib.rfdc.interp_decim_options.INTERP_DECIM_20X,
+            24: lib.rfdc.interp_decim_options.INTERP_DECIM_24X,
+            40: lib.rfdc.interp_decim_options.INTERP_DECIM_40X
         }.get(factor)
         if int_dec is None:
             raise RuntimeError(

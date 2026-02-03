@@ -107,8 +107,17 @@ public:
         INTERP_DECIM_OFF = XRFDC_INTERP_DECIM_OFF,
         INTERP_DECIM_1X  = XRFDC_INTERP_DECIM_1X,
         INTERP_DECIM_2X  = XRFDC_INTERP_DECIM_2X,
+        INTERP_DECIM_3X  = XRFDC_INTERP_DECIM_3X,
         INTERP_DECIM_4X  = XRFDC_INTERP_DECIM_4X,
+        INTERP_DECIM_5X  = XRFDC_INTERP_DECIM_5X,
+        INTERP_DECIM_6X  = XRFDC_INTERP_DECIM_6X,
         INTERP_DECIM_8X  = XRFDC_INTERP_DECIM_8X,
+        INTERP_DECIM_10X = XRFDC_INTERP_DECIM_10X,
+        INTERP_DECIM_12X = XRFDC_INTERP_DECIM_12X,
+        INTERP_DECIM_16X = XRFDC_INTERP_DECIM_16X,
+        INTERP_DECIM_20X = XRFDC_INTERP_DECIM_20X,
+        INTERP_DECIM_24X = XRFDC_INTERP_DECIM_24X,
+        INTERP_DECIM_40X = XRFDC_INTERP_DECIM_40X
     };
     enum fabric_clk_div_options {
         DIV_1  = XRFDC_FAB_CLK_DIV1,
@@ -844,8 +853,17 @@ void export_rfdc(py::module& top_module)
         .value("INTERP_DECIM_OFF", mpm::rfdc::rfdc_ctrl::INTERP_DECIM_OFF)
         .value("INTERP_DECIM_1X", mpm::rfdc::rfdc_ctrl::INTERP_DECIM_1X)
         .value("INTERP_DECIM_2X", mpm::rfdc::rfdc_ctrl::INTERP_DECIM_2X)
+        .value("INTERP_DECIM_3X", mpm::rfdc::rfdc_ctrl::INTERP_DECIM_3X)
         .value("INTERP_DECIM_4X", mpm::rfdc::rfdc_ctrl::INTERP_DECIM_4X)
-        .value("INTERP_DECIM_8X", mpm::rfdc::rfdc_ctrl::INTERP_DECIM_8X);
+        .value("INTERP_DECIM_5X", mpm::rfdc::rfdc_ctrl::INTERP_DECIM_5X)
+        .value("INTERP_DECIM_6X", mpm::rfdc::rfdc_ctrl::INTERP_DECIM_6X)
+        .value("INTERP_DECIM_8X", mpm::rfdc::rfdc_ctrl::INTERP_DECIM_8X)
+        .value("INTERP_DECIM_10X", mpm::rfdc::rfdc_ctrl::INTERP_DECIM_10X)
+        .value("INTERP_DECIM_12X", mpm::rfdc::rfdc_ctrl::INTERP_DECIM_12X)
+        .value("INTERP_DECIM_16X", mpm::rfdc::rfdc_ctrl::INTERP_DECIM_16X)
+        .value("INTERP_DECIM_20X", mpm::rfdc::rfdc_ctrl::INTERP_DECIM_20X)
+        .value("INTERP_DECIM_24X", mpm::rfdc::rfdc_ctrl::INTERP_DECIM_24X)
+        .value("INTERP_DECIM_40X", mpm::rfdc::rfdc_ctrl::INTERP_DECIM_40X);
 
     py::enum_<mpm::rfdc::rfdc_ctrl::fabric_clk_div_options>(m, "fabric_clk_div_options")
         .value("DIV_1", mpm::rfdc::rfdc_ctrl::DIV_1)
