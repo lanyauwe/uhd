@@ -30,8 +30,9 @@ namespace uhd { namespace usrp { namespace fbx {
 static constexpr double FBX_DEFAULT_BANDWIDTH = 1.6e9; // Hz
 
 static constexpr double FBX_MIN_FREQ     = 1e6; // Hz
-static constexpr double FBX_MAX_FREQ     = 4e9; // Hz
+static constexpr double FBX_MAX_FREQ     = 9.85e9; // Hz
 static constexpr double FBX_DEFAULT_FREQ = 1e9; // Hz
+
 static const uhd::freq_range_t FBX_FREQ_RANGE(FBX_MIN_FREQ, FBX_MAX_FREQ);
 
 static constexpr char FBX_GAIN_PROFILE_DEFAULT[]        = "default";
