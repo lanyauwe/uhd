@@ -739,7 +739,18 @@ class X440ClockPolicy(X4xxClockPolicy):
             assert len(common_out) > 0
             self.log.info("Using RFDC PLL")
             # Use the maximum value
-            output_freq = max(common_out)
+            #output_freq = max(common_out)
+            # 原本是：output_freq = max(common_out)
+
+            # 现在的逻辑：剔除大于 450MHz 的危险频率，在剩下的安全频率中选最大值
+            self.log.info(f"ALL possible common_out: {[f/1e6 for f in common_out]} MHz")
+            safe_common_out = [f for f in common_out if f <= 450000000.0]
+            if len(safe_common_out) > 0:
+                output_freq = max(safe_common_out)
+                self.log.info(f"Selected safe RFDC ref_freq: {output_freq/1e6} MHz")
+            else:
+                output_freq = max(common_out) # 兜底，实在没有就只能硬着头皮用大的
+                self.log.warning(f"Forced to use high ref_freq: {output_freq/1e6} MHz")
             # Find out how to configure the LMK for this output freq:
             lmk_vco = int(MCR_LMK_VCO[mcrs[0]])
             lmk_od = int(lmk_vco / output_freq)
